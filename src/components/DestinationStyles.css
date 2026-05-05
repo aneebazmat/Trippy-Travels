@@ -1,0 +1,97 @@
+.destination{
+    margin: 4rem 6rem;
+}
+
+.destination h1{
+    font-size: 3rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.destination p{
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* container for each destination card */
+.destination-card{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 6rem 0 4rem 0;
+    /* don’t wrap on desktop so text and images stay side‑by‑side */
+    flex-wrap: nowrap;
+}
+
+/* reverse layout for alternating cards */
+.destination-card.reverse{
+    flex-direction: row-reverse;
+}
+
+/* text column */
+.destination-card .text{
+    flex: 1 1 300px;
+    text-align: start;
+}
+
+.destination-card .text h2{
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.destination-card .text p{
+    line-height: 1.6;
+    text-align: start;
+}
+
+/* images column with two side-by-side pictures */
+.destination-card .images{
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    position: relative;
+    align-items: flex-start;
+}
+
+.destination-card .images img{
+    width: 48%;
+    border-radius: 8px;
+    object-fit: cover;
+    /* ensure destination photos are normal flow */
+    position: relative;
+    height: 350px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* hover effect for destination images */
+.destination-card .images img:hover{
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* offset the second image slightly downward */
+.destination-card .images img:last-child{
+    margin-top: 1.2rem;
+}
+
+/* responsive adjustments */
+@media (max-width: 768px){
+    .destination{
+        margin: 2rem 1rem;
+    }
+    .destination-card{
+        flex-direction: column;
+        flex-wrap: wrap; /* allow wrapping on narrow screens */
+    }
+    .destination-card.reverse{
+        flex-direction: column;
+    }
+    .destination-card .images img:first-child{
+        margin-bottom: 1rem;
+    }
+}
+
